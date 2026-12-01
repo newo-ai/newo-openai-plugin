@@ -1,0 +1,9 @@
+interface:
+  display_name: "Build a Newo Agent"
+  short_description: "Create a Newo agent and track provisioning progress"
+  default_prompt: "Use $newo-agent-builder to create and configure a Newo agent for my business."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "newo"
+      description: "Newo Customer MCP"

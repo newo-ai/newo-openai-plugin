@@ -5,10 +5,22 @@
   },
   "plugins": [
     {
-      "name": "newo-agent-builder",
+      "name": "newo-agent-builder-default",
       "source": {
         "source": "local",
-        "path": "./"
+        "path": "./default/"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    },
+    {
+      "name": "newo-agent-builder-restricted",
+      "source": {
+        "source": "local",
+        "path": "./restricted/"
       },
       "policy": {
         "installation": "AVAILABLE",

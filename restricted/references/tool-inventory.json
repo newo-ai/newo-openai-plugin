@@ -1,0 +1,3267 @@
+{
+  "schema_version": 3,
+  "execution_server": "newo",
+  "execution_policy": "customer_mcp_only",
+  "live_catalog_verified": true,
+  "catalog_source": {
+    "file": "tools-list.json",
+    "sha256": "98b8086de548b97f6fdcea7fc8387cd075b1c905220ef9d8174914f7f240fb9f",
+    "fetched_at": "2026-12-01T07:46:48.855262+00:00",
+    "server": {
+      "name": "Newo",
+      "version": "1.30.0"
+    },
+    "tool_count": 55,
+    "basis": "authenticated_openai_customer_mcp_tools_list",
+    "route": "/openai",
+    "current_connection_verified": true
+  },
+  "documented_tools": [
+    "get_customers",
+    "create_customer",
+    "get_customer_usage",
+    "list_customer_accounts",
+    "unlink_account",
+    "list_sessions",
+    "get_session",
+    "search_conversations",
+    "search_logs",
+    "list_projects",
+    "create_project",
+    "update_project",
+    "delete_project",
+    "read_project_version_files",
+    "create_project_version",
+    "write_project_version_files",
+    "delete_project_version",
+    "publish_project_version",
+    "activate_project_version",
+    "activate_registry_module",
+    "get_integrations",
+    "get_connectors",
+    "create_connector",
+    "update_connector",
+    "run_connector",
+    "delete_connector",
+    "send_message",
+    "get_outgoing_webhooks",
+    "create_outgoing_webhook",
+    "update_outgoing_webhook",
+    "delete_outgoing_webhook",
+    "get_incoming_webhooks",
+    "create_incoming_webhook",
+    "update_incoming_webhook",
+    "delete_incoming_webhook",
+    "search_customer_attributes",
+    "get_customer_attribute",
+    "set_customer_attribute_value",
+    "create_customer_attribute",
+    "delete_customer_attribute",
+    "get_persona",
+    "create_persona",
+    "delete_persona",
+    "add_persona_actor",
+    "delete_persona_actor",
+    "search_persona_attributes",
+    "get_persona_attribute",
+    "set_persona_attribute_value",
+    "create_persona_attribute",
+    "delete_persona_attribute",
+    "list_knowledge_base_topics",
+    "search_knowledge_base_topics",
+    "create_knowledge_base_topic",
+    "delete_knowledge_base_topic",
+    "get_run"
+  ],
+  "planned_tools": [],
+  "proposed_tools": [],
+  "groups": [
+    {
+      "id": "customers",
+      "title": "Customers and accounts",
+      "tools": [
+        "get_customers",
+        "create_customer",
+        "get_customer_usage",
+        "list_customer_accounts",
+        "unlink_account"
+      ]
+    },
+    {
+      "id": "sessions",
+      "title": "Sessions, conversations and logs",
+      "tools": [
+        "list_sessions",
+        "get_session",
+        "search_conversations",
+        "search_logs"
+      ]
+    },
+    {
+      "id": "projects",
+      "title": "Projects",
+      "tools": [
+        "list_projects",
+        "create_project",
+        "update_project",
+        "delete_project"
+      ]
+    },
+    {
+      "id": "project_versions",
+      "title": "Project versions",
+      "tools": [
+        "read_project_version_files",
+        "create_project_version",
+        "write_project_version_files",
+        "delete_project_version",
+        "publish_project_version",
+        "activate_project_version",
+        "activate_registry_module"
+      ]
+    },
+    {
+      "id": "connectors",
+      "title": "Integrations and connectors",
+      "tools": [
+        "get_integrations",
+        "get_connectors",
+        "create_connector",
+        "update_connector",
+        "run_connector",
+        "delete_connector"
+      ]
+    },
+    {
+      "id": "messaging",
+      "title": "Events and messages",
+      "tools": [
+        "send_message"
+      ]
+    },
+    {
+      "id": "outgoing_webhooks",
+      "title": "Outgoing webhooks",
+      "tools": [
+        "get_outgoing_webhooks",
+        "create_outgoing_webhook",
+        "update_outgoing_webhook",
+        "delete_outgoing_webhook"
+      ]
+    },
+    {
+      "id": "incoming_webhooks",
+      "title": "Incoming webhooks",
+      "tools": [
+        "get_incoming_webhooks",
+        "create_incoming_webhook",
+        "update_incoming_webhook",
+        "delete_incoming_webhook"
+      ]
+    },
+    {
+      "id": "customer_attributes",
+      "title": "Customer attributes",
+      "tools": [
+        "search_customer_attributes",
+        "get_customer_attribute",
+        "set_customer_attribute_value",
+        "create_customer_attribute",
+        "delete_customer_attribute"
+      ]
+    },
+    {
+      "id": "personas",
+      "title": "Personas and callers",
+      "tools": [
+        "get_persona",
+        "create_persona",
+        "delete_persona",
+        "add_persona_actor",
+        "delete_persona_actor"
+      ]
+    },
+    {
+      "id": "persona_attributes",
+      "title": "Persona attributes",
+      "tools": [
+        "search_persona_attributes",
+        "get_persona_attribute",
+        "set_persona_attribute_value",
+        "create_persona_attribute",
+        "delete_persona_attribute"
+      ]
+    },
+    {
+      "id": "akb",
+      "title": "Agent knowledge base (AKB)",
+      "tools": [
+        "list_knowledge_base_topics",
+        "search_knowledge_base_topics",
+        "create_knowledge_base_topic",
+        "delete_knowledge_base_topic"
+      ]
+    },
+    {
+      "id": "runs",
+      "title": "Runs",
+      "tools": [
+        "get_run"
+      ]
+    }
+  ],
+  "tool_contracts": [
+    {
+      "name": "get_customers",
+      "group": "customers",
+      "required_parameters": [],
+      "parameters": [
+        {
+          "name": "customer_idn",
+          "type": "string|null",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "page",
+          "type": "integer",
+          "required": false,
+          "default": 1,
+          "minimum": 1
+        },
+        {
+          "name": "per",
+          "type": "integer",
+          "required": false,
+          "default": 20,
+          "minimum": 1,
+          "maximum": 100
+        },
+        {
+          "name": "query",
+          "type": "string|null",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "filters",
+          "type": "CustomerFilterGroupDto|CustomerFilterConditionDto|null",
+          "required": false,
+          "default": null
+        }
+      ],
+      "output_fields": [
+        "items",
+        "page",
+        "per",
+        "total"
+      ],
+      "annotations": {
+        "title": "Get customers",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "create_customer",
+      "group": "customers",
+      "required_parameters": [],
+      "parameters": [
+        {
+          "name": "source",
+          "type": "string|null",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "agent_creator_idn",
+          "type": "string|null",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "industry",
+          "type": "string|null",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "referral",
+          "type": "string|null",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "account_managers",
+          "type": "array|null",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "technical_owners",
+          "type": "array|null",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "linked_emails",
+          "type": "array|null",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "external_owner_account_id",
+          "type": "string|null",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "hash_external_account_id",
+          "type": "string|null",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "partner_idn",
+          "type": "string|null",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "partner_member_idn",
+          "type": "string|null",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "external_customer_id",
+          "type": "string|null",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "promo_code",
+          "type": "string|null",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "empty",
+          "type": "boolean",
+          "required": false,
+          "default": false
+        }
+      ],
+      "output_fields": [
+        "run_id",
+        "state",
+        "customer_idn",
+        "business_name",
+        "agent_name",
+        "test_phone_number",
+        "portal_url",
+        "error",
+        "steps",
+        "step_count"
+      ],
+      "annotations": {
+        "title": "Create customer",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "get_customer_usage",
+      "group": "customers",
+      "required_parameters": [
+        "customer_idn"
+      ],
+      "parameters": [
+        {
+          "name": "customer_idn",
+          "type": "string",
+          "required": true,
+          "pattern": "^[a-zA-Z_][a-zA-Z0-9_]*$"
+        },
+        {
+          "name": "start_at",
+          "type": "string|null",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "end_at",
+          "type": "string|null",
+          "required": false,
+          "default": null
+        }
+      ],
+      "output_fields": [
+        "unit_balance",
+        "units_spent",
+        "hard_quota",
+        "soft_quota",
+        "subscription",
+        "secondary_products",
+        "grace",
+        "debt",
+        "period",
+        "days",
+        "totals",
+        "truncated"
+      ],
+      "annotations": {
+        "title": "Get customer usage",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "list_customer_accounts",
+      "group": "customers",
+      "required_parameters": [
+        "customer_idn"
+      ],
+      "parameters": [
+        {
+          "name": "customer_idn",
+          "type": "string",
+          "required": true,
+          "pattern": "^[a-zA-Z_][a-zA-Z0-9_]*$"
+        }
+      ],
+      "output_fields": [
+        "customer_idn",
+        "items"
+      ],
+      "annotations": {
+        "title": "List customer accounts",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "unlink_account",
+      "group": "customers",
+      "required_parameters": [
+        "customer_idn"
+      ],
+      "parameters": [
+        {
+          "name": "customer_idn",
+          "type": "string",
+          "required": true,
+          "pattern": "^[a-zA-Z_][a-zA-Z0-9_]*$"
+        },
+        {
+          "name": "email",
+          "type": "string|null",
+          "required": false,
+          "default": null
+        }
+      ],
+      "output_fields": [
+        "customer_idn",
+        "email"
+      ],
+      "annotations": {
+        "title": "Unlink account",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "list_sessions",
+      "group": "sessions",
+      "required_parameters": [
+        "customer_idn"
+      ],
+      "parameters": [
+        {
+          "name": "customer_idn",
+          "type": "string",
+          "required": true,
+          "pattern": "^[a-zA-Z_][a-zA-Z0-9_]*$"
+        },
+        {
+          "name": "from_datetime",
+          "type": "string|null",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "to_datetime",
+          "type": "string|null",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "channel",
+          "type": "string|null",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "is_test",
+          "type": "boolean|null",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "is_lead",
+          "type": "boolean|null",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "query",
+          "type": "string|null",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "page",
+          "type": "integer",
+          "required": false,
+          "default": 1,
+          "minimum": 1
+        },
+        {
+          "name": "per",
+          "type": "integer",
+          "required": false,
+          "default": 20,
+          "minimum": 1,
+          "maximum": 1000
+        }
+      ],
+      "output_fields": [
+        "items",
+        "page",
+        "per",
+        "total",
+        "truncated"
+      ],
+      "annotations": {
+        "title": "List sessions",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_session",
+      "group": "sessions",
+      "required_parameters": [
+        "customer_idn",
+        "session_id"
+      ],
+      "parameters": [
+        {
+          "name": "customer_idn",
+          "type": "string",
+          "required": true,
+          "pattern": "^[a-zA-Z_][a-zA-Z0-9_]*$"
+        },
+        {
+          "name": "session_id",
+          "type": "string",
+          "required": true,
+          "format": "uuid"
+        }
+      ],
+      "output_fields": [
+        "id",
+        "started_at",
+        "ended_at",
+        "duration_seconds",
+        "channel",
+        "connector",
+        "is_test",
+        "session_type",
+        "actual_result",
+        "expected_result",
+        "result_success",
+        "is_lead",
+        "user_messages",
+        "agent_messages",
+        "summary",
+        "comment",
+        "caller_name",
+        "caller_contact",
+        "recording_count",
+        "messages",
+        "earlier_messages_omitted",
+        "truncated"
+      ],
+      "annotations": {
+        "title": "Get session",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "search_conversations",
+      "group": "sessions",
+      "required_parameters": [
+        "customer_idn"
+      ],
+      "parameters": [
+        {
+          "name": "customer_idn",
+          "type": "string",
+          "required": true,
+          "pattern": "^[a-zA-Z_][a-zA-Z0-9_]*$"
+        },
+        {
+          "name": "session_id",
+          "type": "string|null",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "from_datetime",
+          "type": "string|null",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "to_datetime",
+          "type": "string|null",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "query",
+          "type": "string|null",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "flow_idn",
+          "type": "string|null",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "skill_idn",
+          "type": "string|null",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "event_names",
+          "type": "array|null",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "turn_type",
+          "type": "string|null",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "connector",
+          "type": "string|null",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "user_persona_ids",
+          "type": "array|null",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "user_actor_ids",
+          "type": "array|null",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "cursor",
+          "type": "string|null",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "default": 50,
+          "minimum": 1
+        }
+      ],
+      "output_fields": [
+        "acts",
+        "next_cursor",
+        "truncated"
+      ],
+      "annotations": {
+        "title": "Search conversations",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "search_logs",
+      "group": "sessions",
+      "required_parameters": [
+        "customer_idn"
+      ],
+      "parameters": [
+        {
+          "name": "customer_idn",
+          "type": "string",
+          "required": true,
+          "pattern": "^[a-zA-Z_][a-zA-Z0-9_]*$"
+        },
+        {
+          "name": "from_datetime",
+          "type": "string|null",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "to_datetime",
+          "type": "string|null",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "levels",
+          "type": "array|null",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "flow_idn",
+          "type": "string|null",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "skill_idn",
+          "type": "string|null",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "session_id",
+          "type": "string|null",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "external_event_id",
+          "type": "string|null",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "text",
+          "type": "string|null",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "page",
+          "type": "integer",
+          "required": false,
+          "default": 1,
+          "minimum": 1
+        },
+        {
+          "name": "per",
+          "type": "integer",
+          "required": false,
+          "default": 50,
+          "minimum": 1
+        }
+      ],
+      "output_fields": [
+        "items",
+        "page",
+        "per",
+        "total",
+        "truncated"
+      ],
+      "annotations": {
+        "title": "Search logs",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "list_projects",
+      "group": "projects",
+      "required_parameters": [
+        "customer_idn"
+      ],
+      "parameters": [
+        {
+          "name": "customer_idn",
+          "type": "string",
+          "required": true,
+          "pattern": "^[a-zA-Z_][a-zA-Z0-9_]*$"
+        }
+      ],
+      "output_fields": [
+        "projects",
+        "projects_total",
+        "truncated"
+      ],
+      "annotations": {
+        "title": "List projects",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "create_project",
+      "group": "projects",
+      "required_parameters": [
+        "customer_idn",
+        "idn",
+        "title"
+      ],
+      "parameters": [
+        {
+          "name": "customer_idn",
+          "type": "string",
+          "required": true,
+          "pattern": "^[a-zA-Z_][a-zA-Z0-9_]*$"
+        },
+        {
+          "name": "idn",
+          "type": "string",
+          "required": true,
+          "pattern": "^[a-zA-Z_][a-zA-Z0-9_]*$"
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": true,
+          "maxLength": 255
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false,
+          "default": ""
+        }
+      ],
+      "output_fields": [
+        "id",
+        "idn",
+        "title",
+        "description",
+        "registry_item",
+        "created_at",
+        "updated_at"
+      ],
+      "annotations": {
+        "title": "Create project",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "update_project",
+      "group": "projects",
+      "required_parameters": [
+        "customer_idn",
+        "project_id"
+      ],
+      "parameters": [
+        {
+          "name": "customer_idn",
+          "type": "string",
+          "required": true,
+          "pattern": "^[a-zA-Z_][a-zA-Z0-9_]*$"
+        },
+        {
+          "name": "project_id",
+          "type": "string",
+          "required": true,
+          "format": "uuid"
+        },
+        {
+          "name": "title",
+          "type": "string|null",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "description",
+          "type": "string|null",
+          "required": false,
+          "default": null
+        }
+      ],
+      "output_fields": [
+        "id",
+        "idn",
+        "title",
+        "description",
+        "registry_item",
+        "created_at",
+        "updated_at"
+      ],
+      "annotations": {
+        "title": "Update project",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "delete_project",
+      "group": "projects",
+      "required_parameters": [
+        "customer_idn",
+        "project_id"
+      ],
+      "parameters": [
+        {
+          "name": "customer_idn",
+          "type": "string",
+          "required": true,
+          "pattern": "^[a-zA-Z_][a-zA-Z0-9_]*$"
+        },
+        {
+          "name": "project_id",
+          "type": "string",
+          "required": true,
+          "format": "uuid"
+        }
+      ],
+      "output_fields": [
+        "project_id",
+        "project_idn"
+      ],
+      "annotations": {
+        "title": "Delete project",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "read_project_version_files",
+      "group": "project_versions",
+      "required_parameters": [
+        "customer_idn",
+        "project_version_id"
+      ],
+      "parameters": [
+        {
+          "name": "customer_idn",
+          "type": "string",
+          "required": true,
+          "pattern": "^[a-zA-Z_][a-zA-Z0-9_]*$"
+        },
+        {
+          "name": "project_version_id",
+          "type": "string",
+          "required": true,
+          "format": "uuid"
+        },
+        {
+          "name": "path",
+          "type": "string|null",
+          "required": false,
+          "default": null
+        }
+      ],
+      "output_fields": [
+        "project_version_id",
+        "status",
+        "files",
+        "total_files",
+        "path",
+        "content",
+        "size",
+        "total_chars",
+        "truncated"
+      ],
+      "annotations": {
+        "title": "Read project version files",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "create_project_version",
+      "group": "project_versions",
+      "required_parameters": [
+        "customer_idn",
+        "project_idn"
+      ],
+      "parameters": [
+        {
+          "name": "customer_idn",
+          "type": "string",
+          "required": true,
+          "pattern": "^[a-zA-Z_][a-zA-Z0-9_]*$"
+        },
+        {
+          "name": "project_idn",
+          "type": "string",
+          "required": true,
+          "pattern": "^[a-zA-Z_][a-zA-Z0-9_]*$"
+        },
+        {
+          "name": "source_project_version_id",
+          "type": "string|null",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "version_prefix",
+          "type": "string|null",
+          "required": false,
+          "default": null
+        }
+      ],
+      "output_fields": [
+        "id",
+        "project_idn",
+        "version_prefix",
+        "version_increment",
+        "status",
+        "is_active",
+        "forked_from_project_version_id",
+        "published_at",
+        "latest_error",
+        "created_at",
+        "updated_at"
+      ],
+      "annotations": {
+        "title": "Create project version",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "write_project_version_files",
+      "group": "project_versions",
+      "required_parameters": [
+        "customer_idn",
+        "project_version_id"
+      ],
+      "parameters": [
+        {
+          "name": "customer_idn",
+          "type": "string",
+          "required": true,
+          "pattern": "^[a-zA-Z_][a-zA-Z0-9_]*$"
+        },
+        {
+          "name": "project_version_id",
+          "type": "string",
+          "required": true,
+          "format": "uuid"
+        },
+        {
+          "name": "files",
+          "type": "array|null",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "delete_paths",
+          "type": "array|null",
+          "required": false,
+          "default": null
+        }
+      ],
+      "output_fields": [
+        "project_version_id",
+        "written",
+        "deleted"
+      ],
+      "annotations": {
+        "title": "Write project version files",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "delete_project_version",
+      "group": "project_versions",
+      "required_parameters": [
+        "customer_idn",
+        "project_version_id"
+      ],
+      "parameters": [
+        {
+          "name": "customer_idn",
+          "type": "string",
+          "required": true,
+          "pattern": "^[a-zA-Z_][a-zA-Z0-9_]*$"
+        },
+        {
+          "name": "project_version_id",
+          "type": "string",
+          "required": true,
+          "format": "uuid"
+        }
+      ],
+      "output_fields": [
+        "project_version_id",
+        "project_idn"
+      ],
+      "annotations": {
+        "title": "Delete project version",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "publish_project_version",
+      "group": "project_versions",
+      "required_parameters": [
+        "customer_idn",
+        "project_version_id"
+      ],
+      "parameters": [
+        {
+          "name": "customer_idn",
+          "type": "string",
+          "required": true,
+          "pattern": "^[a-zA-Z_][a-zA-Z0-9_]*$"
+        },
+        {
+          "name": "project_version_id",
+          "type": "string",
+          "required": true,
+          "format": "uuid"
+        }
+      ],
+      "output_fields": [
+        "id",
+        "project_idn",
+        "version_prefix",
+        "version_increment",
+        "status",
+        "is_active",
+        "forked_from_project_version_id",
+        "published_at",
+        "latest_error",
+        "created_at",
+        "updated_at"
+      ],
+      "annotations": {
+        "title": "Publish project version",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "activate_project_version",
+      "group": "project_versions",
+      "required_parameters": [
+        "customer_idn",
+        "project_version_id"
+      ],
+      "parameters": [
+        {
+          "name": "customer_idn",
+          "type": "string",
+          "required": true,
+          "pattern": "^[a-zA-Z_][a-zA-Z0-9_]*$"
+        },
+        {
+          "name": "project_version_id",
+          "type": "string",
+          "required": true,
+          "format": "uuid"
+        }
+      ],
+      "output_fields": [
+        "project_idn",
+        "active_project_version_id",
+        "previous_project_version_id",
+        "version",
+        "external_event_id"
+      ],
+      "annotations": {
+        "title": "Activate project version",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "activate_registry_module",
+      "group": "project_versions",
+      "required_parameters": [
+        "customer_idn",
+        "module",
+        "project_idn",
+        "registry"
+      ],
+      "parameters": [
+        {
+          "name": "customer_idn",
+          "type": "string",
+          "required": true,
+          "pattern": "^[a-zA-Z_][a-zA-Z0-9_]*$"
+        },
+        {
+          "name": "project_idn",
+          "type": "string",
+          "required": true,
+          "pattern": "^[a-zA-Z_][a-zA-Z0-9_]*$"
+        },
+        {
+          "name": "registry",
+          "type": "string",
+          "required": true,
+          "minLength": 1,
+          "maxLength": 255
+        },
+        {
+          "name": "module",
+          "type": "string",
+          "required": true,
+          "minLength": 1,
+          "maxLength": 255
+        },
+        {
+          "name": "version",
+          "type": "string|null",
+          "required": false,
+          "default": null
+        }
+      ],
+      "output_fields": [
+        "project_idn",
+        "active_registry_module",
+        "module_version",
+        "active_project_version_id",
+        "previous_project_version_id",
+        "previous_registry_module",
+        "external_event_id"
+      ],
+      "annotations": {
+        "title": "Activate registry module",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_integrations",
+      "group": "connectors",
+      "required_parameters": [],
+      "parameters": [
+        {
+          "name": "integration_idn",
+          "type": "string|null",
+          "required": false,
+          "default": null
+        }
+      ],
+      "output_fields": [
+        "integrations",
+        "truncated"
+      ],
+      "annotations": {
+        "title": "Get integrations",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_connectors",
+      "group": "connectors",
+      "required_parameters": [
+        "customer_idn"
+      ],
+      "parameters": [
+        {
+          "name": "customer_idn",
+          "type": "string",
+          "required": true,
+          "pattern": "^[a-zA-Z_][a-zA-Z0-9_]*$"
+        },
+        {
+          "name": "integration_idn",
+          "type": "string|null",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "connector_idn",
+          "type": "string|null",
+          "required": false,
+          "default": null
+        }
+      ],
+      "output_fields": [
+        "integrations"
+      ],
+      "annotations": {
+        "title": "Get connectors",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "create_connector",
+      "group": "connectors",
+      "required_parameters": [
+        "connector_idn",
+        "customer_idn",
+        "integration_idn",
+        "title"
+      ],
+      "parameters": [
+        {
+          "name": "customer_idn",
+          "type": "string",
+          "required": true,
+          "pattern": "^[a-zA-Z_][a-zA-Z0-9_]*$"
+        },
+        {
+          "name": "integration_idn",
+          "type": "string",
+          "required": true,
+          "pattern": "^[a-zA-Z_][a-zA-Z0-9_]*$"
+        },
+        {
+          "name": "connector_idn",
+          "type": "string",
+          "required": true,
+          "pattern": "^[a-zA-Z_][a-zA-Z0-9_]*$"
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": true,
+          "minLength": 1
+        },
+        {
+          "name": "settings",
+          "type": "object|null",
+          "required": false,
+          "default": null
+        }
+      ],
+      "output_fields": [
+        "idn",
+        "title",
+        "status",
+        "settings"
+      ],
+      "annotations": {
+        "title": "Create connector",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "update_connector",
+      "group": "connectors",
+      "required_parameters": [
+        "connector_idn",
+        "customer_idn",
+        "integration_idn",
+        "settings"
+      ],
+      "parameters": [
+        {
+          "name": "customer_idn",
+          "type": "string",
+          "required": true,
+          "pattern": "^[a-zA-Z_][a-zA-Z0-9_]*$"
+        },
+        {
+          "name": "integration_idn",
+          "type": "string",
+          "required": true,
+          "pattern": "^[a-zA-Z_][a-zA-Z0-9_]*$"
+        },
+        {
+          "name": "connector_idn",
+          "type": "string",
+          "required": true,
+          "pattern": "^[a-zA-Z_][a-zA-Z0-9_]*$"
+        },
+        {
+          "name": "settings",
+          "type": "object",
+          "required": true
+        }
+      ],
+      "output_fields": [
+        "idn",
+        "title",
+        "status",
+        "settings"
+      ],
+      "annotations": {
+        "title": "Update connector",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "run_connector",
+      "group": "connectors",
+      "required_parameters": [
+        "connector_idn",
+        "customer_idn",
+        "integration_idn"
+      ],
+      "parameters": [
+        {
+          "name": "customer_idn",
+          "type": "string",
+          "required": true,
+          "pattern": "^[a-zA-Z_][a-zA-Z0-9_]*$"
+        },
+        {
+          "name": "integration_idn",
+          "type": "string",
+          "required": true,
+          "pattern": "^[a-zA-Z_][a-zA-Z0-9_]*$"
+        },
+        {
+          "name": "connector_idn",
+          "type": "string",
+          "required": true,
+          "pattern": "^[a-zA-Z_][a-zA-Z0-9_]*$"
+        },
+        {
+          "name": "is_run",
+          "type": "boolean",
+          "required": false,
+          "default": true
+        }
+      ],
+      "output_fields": [
+        "idn",
+        "title",
+        "status",
+        "settings"
+      ],
+      "annotations": {
+        "title": "Start or stop connector",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "delete_connector",
+      "group": "connectors",
+      "required_parameters": [
+        "connector_idn",
+        "customer_idn",
+        "integration_idn"
+      ],
+      "parameters": [
+        {
+          "name": "customer_idn",
+          "type": "string",
+          "required": true,
+          "pattern": "^[a-zA-Z_][a-zA-Z0-9_]*$"
+        },
+        {
+          "name": "integration_idn",
+          "type": "string",
+          "required": true,
+          "pattern": "^[a-zA-Z_][a-zA-Z0-9_]*$"
+        },
+        {
+          "name": "connector_idn",
+          "type": "string",
+          "required": true,
+          "pattern": "^[a-zA-Z_][a-zA-Z0-9_]*$"
+        }
+      ],
+      "output_fields": [
+        "idn",
+        "title",
+        "status",
+        "settings"
+      ],
+      "annotations": {
+        "title": "Delete connector",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "send_message",
+      "group": "messaging",
+      "required_parameters": [
+        "customer_idn",
+        "text"
+      ],
+      "parameters": [
+        {
+          "name": "customer_idn",
+          "type": "string",
+          "required": true,
+          "pattern": "^[a-zA-Z_][a-zA-Z0-9_]*$"
+        },
+        {
+          "name": "text",
+          "type": "string",
+          "required": true,
+          "minLength": 1
+        },
+        {
+          "name": "actor_external_id",
+          "type": "string|null",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "external_event_id",
+          "type": "string|null",
+          "required": false,
+          "default": null
+        }
+      ],
+      "output_fields": [
+        "actor_id",
+        "actor_external_id",
+        "external_event_id",
+        "sent_at"
+      ],
+      "annotations": {
+        "title": "Send message",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_outgoing_webhooks",
+      "group": "outgoing_webhooks",
+      "required_parameters": [
+        "customer_idn"
+      ],
+      "parameters": [
+        {
+          "name": "customer_idn",
+          "type": "string",
+          "required": true,
+          "pattern": "^[a-zA-Z_][a-zA-Z0-9_]*$"
+        },
+        {
+          "name": "webhook_idn",
+          "type": "string|null",
+          "required": false,
+          "default": null
+        }
+      ],
+      "output_fields": [
+        "webhooks",
+        "truncated"
+      ],
+      "annotations": {
+        "title": "Get outgoing webhooks",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "create_outgoing_webhook",
+      "group": "outgoing_webhooks",
+      "required_parameters": [
+        "connector_idn",
+        "customer_idn",
+        "idn",
+        "url"
+      ],
+      "parameters": [
+        {
+          "name": "customer_idn",
+          "type": "string",
+          "required": true,
+          "pattern": "^[a-zA-Z_][a-zA-Z0-9_]*$"
+        },
+        {
+          "name": "idn",
+          "type": "string",
+          "required": true,
+          "pattern": "^[a-zA-Z_][a-zA-Z0-9_]*$"
+        },
+        {
+          "name": "url",
+          "type": "string",
+          "required": true,
+          "pattern": "^https://"
+        },
+        {
+          "name": "connector_idn",
+          "type": "string",
+          "required": true,
+          "pattern": "^[a-zA-Z_][a-zA-Z0-9_]*$"
+        },
+        {
+          "name": "command_idns",
+          "type": "array|null",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false,
+          "default": ""
+        }
+      ],
+      "output_fields": [
+        "idn",
+        "url",
+        "connector_idn",
+        "command_idns",
+        "description"
+      ],
+      "annotations": {
+        "title": "Create outgoing webhook",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "update_outgoing_webhook",
+      "group": "outgoing_webhooks",
+      "required_parameters": [
+        "customer_idn",
+        "webhook_idn"
+      ],
+      "parameters": [
+        {
+          "name": "customer_idn",
+          "type": "string",
+          "required": true,
+          "pattern": "^[a-zA-Z_][a-zA-Z0-9_]*$"
+        },
+        {
+          "name": "webhook_idn",
+          "type": "string",
+          "required": true,
+          "pattern": "^[a-zA-Z_][a-zA-Z0-9_]*$"
+        },
+        {
+          "name": "url",
+          "type": "string|null",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "connector_idn",
+          "type": "string|null",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "command_idns",
+          "type": "array|null",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "description",
+          "type": "string|null",
+          "required": false,
+          "default": null
+        }
+      ],
+      "output_fields": [
+        "idn",
+        "url",
+        "connector_idn",
+        "command_idns",
+        "description"
+      ],
+      "annotations": {
+        "title": "Update outgoing webhook",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "delete_outgoing_webhook",
+      "group": "outgoing_webhooks",
+      "required_parameters": [
+        "customer_idn",
+        "webhook_idn"
+      ],
+      "parameters": [
+        {
+          "name": "customer_idn",
+          "type": "string",
+          "required": true,
+          "pattern": "^[a-zA-Z_][a-zA-Z0-9_]*$"
+        },
+        {
+          "name": "webhook_idn",
+          "type": "string",
+          "required": true,
+          "pattern": "^[a-zA-Z_][a-zA-Z0-9_]*$"
+        }
+      ],
+      "output_fields": [
+        "idn",
+        "url",
+        "connector_idn",
+        "command_idns",
+        "description"
+      ],
+      "annotations": {
+        "title": "Delete outgoing webhook",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_incoming_webhooks",
+      "group": "incoming_webhooks",
+      "required_parameters": [
+        "customer_idn"
+      ],
+      "parameters": [
+        {
+          "name": "customer_idn",
+          "type": "string",
+          "required": true,
+          "pattern": "^[a-zA-Z_][a-zA-Z0-9_]*$"
+        },
+        {
+          "name": "webhook_idn",
+          "type": "string|null",
+          "required": false,
+          "default": null
+        }
+      ],
+      "output_fields": [
+        "webhooks",
+        "truncated"
+      ],
+      "annotations": {
+        "title": "Get incoming webhooks",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "create_incoming_webhook",
+      "group": "incoming_webhooks",
+      "required_parameters": [
+        "connector_idn",
+        "customer_idn",
+        "event_idns",
+        "idn"
+      ],
+      "parameters": [
+        {
+          "name": "customer_idn",
+          "type": "string",
+          "required": true,
+          "pattern": "^[a-zA-Z_][a-zA-Z0-9_]*$"
+        },
+        {
+          "name": "idn",
+          "type": "string",
+          "required": true,
+          "pattern": "^[a-zA-Z_][a-zA-Z0-9_]*$"
+        },
+        {
+          "name": "connector_idn",
+          "type": "string",
+          "required": true,
+          "pattern": "^[a-zA-Z_][a-zA-Z0-9_]*$"
+        },
+        {
+          "name": "event_idns",
+          "type": "array",
+          "required": true,
+          "minItems": 1
+        },
+        {
+          "name": "allowed_ips",
+          "type": "array|null",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "response_payload",
+          "type": "JsonValue",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false,
+          "default": ""
+        }
+      ],
+      "output_fields": [
+        "idn",
+        "url",
+        "connector_idn",
+        "event_idns",
+        "allowed_ips",
+        "response_payload",
+        "description"
+      ],
+      "annotations": {
+        "title": "Create incoming webhook",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "update_incoming_webhook",
+      "group": "incoming_webhooks",
+      "required_parameters": [
+        "customer_idn",
+        "webhook_idn"
+      ],
+      "parameters": [
+        {
+          "name": "customer_idn",
+          "type": "string",
+          "required": true,
+          "pattern": "^[a-zA-Z_][a-zA-Z0-9_]*$"
+        },
+        {
+          "name": "webhook_idn",
+          "type": "string",
+          "required": true,
+          "pattern": "^[a-zA-Z_][a-zA-Z0-9_]*$"
+        },
+        {
+          "name": "connector_idn",
+          "type": "string|null",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "event_idns",
+          "type": "array|null",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "allowed_ips",
+          "type": "array|null",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "response_payload",
+          "type": "JsonValue",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "description",
+          "type": "string|null",
+          "required": false,
+          "default": null
+        }
+      ],
+      "output_fields": [
+        "idn",
+        "url",
+        "connector_idn",
+        "event_idns",
+        "allowed_ips",
+        "response_payload",
+        "description"
+      ],
+      "annotations": {
+        "title": "Update incoming webhook",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "delete_incoming_webhook",
+      "group": "incoming_webhooks",
+      "required_parameters": [
+        "customer_idn",
+        "webhook_idn"
+      ],
+      "parameters": [
+        {
+          "name": "customer_idn",
+          "type": "string",
+          "required": true,
+          "pattern": "^[a-zA-Z_][a-zA-Z0-9_]*$"
+        },
+        {
+          "name": "webhook_idn",
+          "type": "string",
+          "required": true,
+          "pattern": "^[a-zA-Z_][a-zA-Z0-9_]*$"
+        }
+      ],
+      "output_fields": [
+        "idn",
+        "url",
+        "connector_idn",
+        "event_idns",
+        "allowed_ips",
+        "response_payload",
+        "description"
+      ],
+      "annotations": {
+        "title": "Delete incoming webhook",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "search_customer_attributes",
+      "group": "customer_attributes",
+      "required_parameters": [
+        "customer_idn"
+      ],
+      "parameters": [
+        {
+          "name": "customer_idn",
+          "type": "string",
+          "required": true,
+          "pattern": "^[a-zA-Z_][a-zA-Z0-9_]*$"
+        },
+        {
+          "name": "query",
+          "type": "string|null",
+          "required": false,
+          "default": null
+        }
+      ],
+      "output_fields": [
+        "attributes",
+        "truncated"
+      ],
+      "annotations": {
+        "title": "Search customer attributes",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_customer_attribute",
+      "group": "customer_attributes",
+      "required_parameters": [
+        "customer_idn",
+        "idn"
+      ],
+      "parameters": [
+        {
+          "name": "customer_idn",
+          "type": "string",
+          "required": true,
+          "pattern": "^[a-zA-Z_][a-zA-Z0-9_]*$"
+        },
+        {
+          "name": "idn",
+          "type": "string",
+          "required": true,
+          "pattern": "^[a-zA-Z_][a-zA-Z0-9_]*$"
+        }
+      ],
+      "output_fields": [
+        "idn",
+        "value",
+        "title",
+        "description",
+        "group",
+        "value_type",
+        "possible_values",
+        "is_hidden",
+        "is_read_only"
+      ],
+      "annotations": {
+        "title": "Get customer attribute",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "set_customer_attribute_value",
+      "group": "customer_attributes",
+      "required_parameters": [
+        "customer_idn",
+        "idn",
+        "value"
+      ],
+      "parameters": [
+        {
+          "name": "customer_idn",
+          "type": "string",
+          "required": true,
+          "pattern": "^[a-zA-Z_][a-zA-Z0-9_]*$"
+        },
+        {
+          "name": "idn",
+          "type": "string",
+          "required": true,
+          "pattern": "^[a-zA-Z_][a-zA-Z0-9_]*$"
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "output_fields": [
+        "idn",
+        "value",
+        "title",
+        "description",
+        "group",
+        "value_type",
+        "possible_values",
+        "is_hidden",
+        "is_read_only"
+      ],
+      "annotations": {
+        "title": "Set customer attribute value",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "create_customer_attribute",
+      "group": "customer_attributes",
+      "required_parameters": [
+        "customer_idn",
+        "idn",
+        "value"
+      ],
+      "parameters": [
+        {
+          "name": "customer_idn",
+          "type": "string",
+          "required": true,
+          "pattern": "^[a-zA-Z_][a-zA-Z0-9_]*$"
+        },
+        {
+          "name": "idn",
+          "type": "string",
+          "required": true,
+          "pattern": "^[a-zA-Z_][a-zA-Z0-9_]*$"
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": false,
+          "default": ""
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false,
+          "default": ""
+        },
+        {
+          "name": "group",
+          "type": "string",
+          "required": false,
+          "default": ""
+        },
+        {
+          "name": "value_type",
+          "type": "string",
+          "required": false,
+          "default": "string",
+          "enum": [
+            "string",
+            "enum",
+            "bool",
+            "number",
+            "json"
+          ]
+        },
+        {
+          "name": "possible_values",
+          "type": "array|null",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "is_hidden",
+          "type": "boolean",
+          "required": false,
+          "default": false
+        }
+      ],
+      "output_fields": [
+        "idn",
+        "value",
+        "title",
+        "description",
+        "group",
+        "value_type",
+        "possible_values",
+        "is_hidden",
+        "is_read_only"
+      ],
+      "annotations": {
+        "title": "Create customer attribute",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "delete_customer_attribute",
+      "group": "customer_attributes",
+      "required_parameters": [
+        "customer_idn",
+        "idn"
+      ],
+      "parameters": [
+        {
+          "name": "customer_idn",
+          "type": "string",
+          "required": true,
+          "pattern": "^[a-zA-Z_][a-zA-Z0-9_]*$"
+        },
+        {
+          "name": "idn",
+          "type": "string",
+          "required": true,
+          "pattern": "^[a-zA-Z_][a-zA-Z0-9_]*$"
+        }
+      ],
+      "output_fields": [
+        "idn",
+        "value",
+        "title",
+        "description",
+        "group",
+        "value_type",
+        "possible_values",
+        "is_hidden",
+        "is_read_only"
+      ],
+      "annotations": {
+        "title": "Delete customer attribute",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_persona",
+      "group": "personas",
+      "required_parameters": [
+        "customer_idn",
+        "persona_id"
+      ],
+      "parameters": [
+        {
+          "name": "customer_idn",
+          "type": "string",
+          "required": true,
+          "pattern": "^[a-zA-Z_][a-zA-Z0-9_]*$"
+        },
+        {
+          "name": "persona_id",
+          "type": "string",
+          "required": true,
+          "format": "uuid"
+        }
+      ],
+      "output_fields": [
+        "id",
+        "name",
+        "title",
+        "description",
+        "actors"
+      ],
+      "annotations": {
+        "title": "Get persona",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "create_persona",
+      "group": "personas",
+      "required_parameters": [
+        "customer_idn",
+        "name"
+      ],
+      "parameters": [
+        {
+          "name": "customer_idn",
+          "type": "string",
+          "required": true,
+          "pattern": "^[a-zA-Z_][a-zA-Z0-9_]*$"
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "minLength": 1
+        },
+        {
+          "name": "title",
+          "type": "string|null",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "description",
+          "type": "string|null",
+          "required": false,
+          "default": null
+        }
+      ],
+      "output_fields": [
+        "id",
+        "name",
+        "title",
+        "description",
+        "actors"
+      ],
+      "annotations": {
+        "title": "Create persona",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "delete_persona",
+      "group": "personas",
+      "required_parameters": [
+        "customer_idn",
+        "persona_id"
+      ],
+      "parameters": [
+        {
+          "name": "customer_idn",
+          "type": "string",
+          "required": true,
+          "pattern": "^[a-zA-Z_][a-zA-Z0-9_]*$"
+        },
+        {
+          "name": "persona_id",
+          "type": "string",
+          "required": true,
+          "format": "uuid"
+        }
+      ],
+      "output_fields": [
+        "id",
+        "name",
+        "title",
+        "description",
+        "actors"
+      ],
+      "annotations": {
+        "title": "Delete persona",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "add_persona_actor",
+      "group": "personas",
+      "required_parameters": [
+        "connector_idn",
+        "customer_idn",
+        "external_id",
+        "integration_idn",
+        "name",
+        "persona_id"
+      ],
+      "parameters": [
+        {
+          "name": "customer_idn",
+          "type": "string",
+          "required": true,
+          "pattern": "^[a-zA-Z_][a-zA-Z0-9_]*$"
+        },
+        {
+          "name": "persona_id",
+          "type": "string",
+          "required": true,
+          "format": "uuid"
+        },
+        {
+          "name": "integration_idn",
+          "type": "string",
+          "required": true,
+          "pattern": "^[a-zA-Z_][a-zA-Z0-9_]*$"
+        },
+        {
+          "name": "connector_idn",
+          "type": "string",
+          "required": true,
+          "pattern": "^[a-zA-Z_][a-zA-Z0-9_]*$"
+        },
+        {
+          "name": "external_id",
+          "type": "string",
+          "required": true,
+          "minLength": 1
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "minLength": 1
+        },
+        {
+          "name": "contact_information",
+          "type": "string|null",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "time_zone_identifier",
+          "type": "string|null",
+          "required": false,
+          "default": null
+        }
+      ],
+      "output_fields": [
+        "id",
+        "persona_id",
+        "name",
+        "integration_idn",
+        "connector_idn",
+        "external_id",
+        "contact_information",
+        "labels",
+        "time_zone_identifier"
+      ],
+      "annotations": {
+        "title": "Add persona actor",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "delete_persona_actor",
+      "group": "personas",
+      "required_parameters": [
+        "actor_id",
+        "customer_idn",
+        "persona_id"
+      ],
+      "parameters": [
+        {
+          "name": "customer_idn",
+          "type": "string",
+          "required": true,
+          "pattern": "^[a-zA-Z_][a-zA-Z0-9_]*$"
+        },
+        {
+          "name": "persona_id",
+          "type": "string",
+          "required": true,
+          "format": "uuid"
+        },
+        {
+          "name": "actor_id",
+          "type": "string",
+          "required": true,
+          "format": "uuid"
+        }
+      ],
+      "output_fields": [
+        "id",
+        "persona_id",
+        "name",
+        "integration_idn",
+        "connector_idn",
+        "external_id",
+        "contact_information",
+        "labels",
+        "time_zone_identifier"
+      ],
+      "annotations": {
+        "title": "Delete persona actor",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "search_persona_attributes",
+      "group": "persona_attributes",
+      "required_parameters": [
+        "customer_idn",
+        "persona_id"
+      ],
+      "parameters": [
+        {
+          "name": "customer_idn",
+          "type": "string",
+          "required": true,
+          "pattern": "^[a-zA-Z_][a-zA-Z0-9_]*$"
+        },
+        {
+          "name": "persona_id",
+          "type": "string",
+          "required": true,
+          "format": "uuid"
+        },
+        {
+          "name": "query",
+          "type": "string|null",
+          "required": false,
+          "default": null
+        }
+      ],
+      "output_fields": [
+        "attributes",
+        "truncated"
+      ],
+      "annotations": {
+        "title": "Search persona attributes",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_persona_attribute",
+      "group": "persona_attributes",
+      "required_parameters": [
+        "customer_idn",
+        "idn",
+        "persona_id"
+      ],
+      "parameters": [
+        {
+          "name": "customer_idn",
+          "type": "string",
+          "required": true,
+          "pattern": "^[a-zA-Z_][a-zA-Z0-9_]*$"
+        },
+        {
+          "name": "persona_id",
+          "type": "string",
+          "required": true,
+          "format": "uuid"
+        },
+        {
+          "name": "idn",
+          "type": "string",
+          "required": true,
+          "pattern": "^[a-zA-Z_][a-zA-Z0-9_]*$"
+        }
+      ],
+      "output_fields": [
+        "idn",
+        "value",
+        "title",
+        "description",
+        "group",
+        "value_type",
+        "possible_values",
+        "is_hidden"
+      ],
+      "annotations": {
+        "title": "Get persona attribute",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "set_persona_attribute_value",
+      "group": "persona_attributes",
+      "required_parameters": [
+        "customer_idn",
+        "idn",
+        "persona_id",
+        "value"
+      ],
+      "parameters": [
+        {
+          "name": "customer_idn",
+          "type": "string",
+          "required": true,
+          "pattern": "^[a-zA-Z_][a-zA-Z0-9_]*$"
+        },
+        {
+          "name": "persona_id",
+          "type": "string",
+          "required": true,
+          "format": "uuid"
+        },
+        {
+          "name": "idn",
+          "type": "string",
+          "required": true,
+          "pattern": "^[a-zA-Z_][a-zA-Z0-9_]*$"
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "output_fields": [
+        "idn",
+        "value",
+        "title",
+        "description",
+        "group",
+        "value_type",
+        "possible_values",
+        "is_hidden"
+      ],
+      "annotations": {
+        "title": "Set persona attribute value",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "create_persona_attribute",
+      "group": "persona_attributes",
+      "required_parameters": [
+        "customer_idn",
+        "idn",
+        "persona_id",
+        "value"
+      ],
+      "parameters": [
+        {
+          "name": "customer_idn",
+          "type": "string",
+          "required": true,
+          "pattern": "^[a-zA-Z_][a-zA-Z0-9_]*$"
+        },
+        {
+          "name": "persona_id",
+          "type": "string",
+          "required": true,
+          "format": "uuid"
+        },
+        {
+          "name": "idn",
+          "type": "string",
+          "required": true,
+          "pattern": "^[a-zA-Z_][a-zA-Z0-9_]*$"
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": false,
+          "default": ""
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false,
+          "default": ""
+        },
+        {
+          "name": "group",
+          "type": "string",
+          "required": false,
+          "default": ""
+        },
+        {
+          "name": "value_type",
+          "type": "string",
+          "required": false,
+          "default": "string",
+          "enum": [
+            "string",
+            "enum",
+            "bool",
+            "number",
+            "json"
+          ]
+        },
+        {
+          "name": "possible_values",
+          "type": "array|null",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "is_hidden",
+          "type": "boolean",
+          "required": false,
+          "default": false
+        }
+      ],
+      "output_fields": [
+        "idn",
+        "value",
+        "title",
+        "description",
+        "group",
+        "value_type",
+        "possible_values",
+        "is_hidden"
+      ],
+      "annotations": {
+        "title": "Create persona attribute",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "delete_persona_attribute",
+      "group": "persona_attributes",
+      "required_parameters": [
+        "customer_idn",
+        "idn",
+        "persona_id"
+      ],
+      "parameters": [
+        {
+          "name": "customer_idn",
+          "type": "string",
+          "required": true,
+          "pattern": "^[a-zA-Z_][a-zA-Z0-9_]*$"
+        },
+        {
+          "name": "persona_id",
+          "type": "string",
+          "required": true,
+          "format": "uuid"
+        },
+        {
+          "name": "idn",
+          "type": "string",
+          "required": true,
+          "pattern": "^[a-zA-Z_][a-zA-Z0-9_]*$"
+        }
+      ],
+      "output_fields": [
+        "idn",
+        "value",
+        "title",
+        "description",
+        "group",
+        "value_type",
+        "possible_values",
+        "is_hidden"
+      ],
+      "annotations": {
+        "title": "Delete persona attribute",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "list_knowledge_base_topics",
+      "group": "akb",
+      "required_parameters": [
+        "agent_idn",
+        "customer_idn",
+        "project_idn"
+      ],
+      "parameters": [
+        {
+          "name": "customer_idn",
+          "type": "string",
+          "required": true,
+          "pattern": "^[a-zA-Z_][a-zA-Z0-9_]*$"
+        },
+        {
+          "name": "project_idn",
+          "type": "string",
+          "required": true,
+          "pattern": "^[a-zA-Z_][a-zA-Z0-9_]*$"
+        },
+        {
+          "name": "agent_idn",
+          "type": "string",
+          "required": true,
+          "pattern": "^[a-zA-Z_][a-zA-Z0-9_]*$"
+        },
+        {
+          "name": "labels",
+          "type": "array|null",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "page",
+          "type": "integer",
+          "required": false,
+          "default": 1,
+          "minimum": 1
+        },
+        {
+          "name": "per",
+          "type": "integer",
+          "required": false,
+          "default": 20,
+          "minimum": 1,
+          "maximum": 100
+        }
+      ],
+      "output_fields": [
+        "topics",
+        "page",
+        "per",
+        "total",
+        "truncated"
+      ],
+      "annotations": {
+        "title": "List knowledge base topics",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "search_knowledge_base_topics",
+      "group": "akb",
+      "required_parameters": [
+        "agent_idn",
+        "customer_idn",
+        "project_idn",
+        "query"
+      ],
+      "parameters": [
+        {
+          "name": "customer_idn",
+          "type": "string",
+          "required": true,
+          "pattern": "^[a-zA-Z_][a-zA-Z0-9_]*$"
+        },
+        {
+          "name": "project_idn",
+          "type": "string",
+          "required": true,
+          "pattern": "^[a-zA-Z_][a-zA-Z0-9_]*$"
+        },
+        {
+          "name": "agent_idn",
+          "type": "string",
+          "required": true,
+          "pattern": "^[a-zA-Z_][a-zA-Z0-9_]*$"
+        },
+        {
+          "name": "query",
+          "type": "string",
+          "required": true,
+          "minLength": 1
+        },
+        {
+          "name": "search_fields",
+          "type": "array|null",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "score_threshold",
+          "type": "number|null",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "topics_number",
+          "type": "integer",
+          "required": false,
+          "default": 5,
+          "minimum": 1,
+          "maximum": 100
+        },
+        {
+          "name": "labels",
+          "type": "array|null",
+          "required": false,
+          "default": null
+        }
+      ],
+      "output_fields": [
+        "topics",
+        "truncated"
+      ],
+      "annotations": {
+        "title": "Search knowledge base topics",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "create_knowledge_base_topic",
+      "group": "akb",
+      "required_parameters": [
+        "agent_idn",
+        "customer_idn",
+        "project_idn",
+        "topic_facts",
+        "topic_summary"
+      ],
+      "parameters": [
+        {
+          "name": "customer_idn",
+          "type": "string",
+          "required": true,
+          "pattern": "^[a-zA-Z_][a-zA-Z0-9_]*$"
+        },
+        {
+          "name": "project_idn",
+          "type": "string",
+          "required": true,
+          "pattern": "^[a-zA-Z_][a-zA-Z0-9_]*$"
+        },
+        {
+          "name": "agent_idn",
+          "type": "string",
+          "required": true,
+          "pattern": "^[a-zA-Z_][a-zA-Z0-9_]*$"
+        },
+        {
+          "name": "topic_summary",
+          "type": "string",
+          "required": true,
+          "minLength": 1
+        },
+        {
+          "name": "topic_facts",
+          "type": "array",
+          "required": true,
+          "minItems": 1
+        },
+        {
+          "name": "topic_name",
+          "type": "string|null",
+          "required": false,
+          "default": null
+        },
+        {
+          "name": "source",
+          "type": "string",
+          "required": false,
+          "default": ""
+        },
+        {
+          "name": "labels",
+          "type": "array|null",
+          "required": false,
+          "default": null
+        }
+      ],
+      "output_fields": [
+        "topic_id",
+        "topic_name",
+        "topic_summary",
+        "topic_facts",
+        "source",
+        "labels",
+        "confidence",
+        "created_at",
+        "updated_at"
+      ],
+      "annotations": {
+        "title": "Create knowledge base topic",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "delete_knowledge_base_topic",
+      "group": "akb",
+      "required_parameters": [
+        "agent_idn",
+        "customer_idn",
+        "project_idn",
+        "topic_id"
+      ],
+      "parameters": [
+        {
+          "name": "customer_idn",
+          "type": "string",
+          "required": true,
+          "pattern": "^[a-zA-Z_][a-zA-Z0-9_]*$"
+        },
+        {
+          "name": "project_idn",
+          "type": "string",
+          "required": true,
+          "pattern": "^[a-zA-Z_][a-zA-Z0-9_]*$"
+        },
+        {
+          "name": "agent_idn",
+          "type": "string",
+          "required": true,
+          "pattern": "^[a-zA-Z_][a-zA-Z0-9_]*$"
+        },
+        {
+          "name": "topic_id",
+          "type": "string",
+          "required": true,
+          "format": "uuid"
+        }
+      ],
+      "output_fields": [
+        "topic_id",
+        "topic_name",
+        "topic_summary",
+        "topic_facts",
+        "source",
+        "labels",
+        "confidence",
+        "created_at",
+        "updated_at"
+      ],
+      "annotations": {
+        "title": "Delete knowledge base topic",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_run",
+      "group": "runs",
+      "required_parameters": [
+        "run_id"
+      ],
+      "parameters": [
+        {
+          "name": "run_id",
+          "type": "string",
+          "required": true,
+          "format": "uuid"
+        },
+        {
+          "name": "after_step",
+          "type": "integer",
+          "required": false,
+          "default": 0,
+          "minimum": 0
+        }
+      ],
+      "output_fields": [
+        "run_id",
+        "state",
+        "customer_idn",
+        "business_name",
+        "agent_name",
+        "test_phone_number",
+        "portal_url",
+        "error",
+        "steps",
+        "step_count"
+      ],
+      "annotations": {
+        "title": "Get agent creation run",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    }
+  ],
+  "documentation_sources": [
+    {
+      "type": "confluence",
+      "page_id": "725647361",
+      "page_version": 1,
+      "title": "Newo Customer MCP server: tools",
+      "code_reference": "customer_mcp_service develop a14ef37",
+      "body_sha256": "ed81504d4515273563571347accfb3829d40ddcc09b79677732e7bb80fd71cdd"
+    },
+    {
+      "type": "user_supplied_owner_clarifications",
+      "points": 12,
+      "reviewed_on": "2026-11-17"
+    },
+    {
+      "type": "confluence",
+      "page_id": "323944449",
+      "page_version": 4,
+      "title": "MCP Usage"
+    },
+    {
+      "type": "confluence",
+      "page_id": "615940100",
+      "page_version": 5,
+      "title": "MCP: tools & OAuth2"
+    },
+    {
+      "type": "confluence",
+      "page_id": "506101766",
+      "page_version": 2,
+      "title": "Projects v2: Overview and Key Components"
+    }
+  ],
+  "runtime_validation": {
+    "checked_on": "2026-12-01",
+    "basis": "authenticated_mcp_initialize_and_tools_list",
+    "tool_count": 55,
+    "read_only_checks": [
+      "OAuth using the registered localhost callback",
+      "OpenAI endpoint discovery and schema comparison"
+    ],
+    "customer_mutations": "not_run",
+    "customer_uat": "not_run",
+    "scope": "Tool discovery; customer-specific executions are recorded separately",
+    "oauth_login": "verified_with_exact_local_callback"
+  },
+  "runtime_contract_notes": {
+    "list_projects": "A registry attachment without a pinned version always runs the latest published module release, including later publications. For registry, active_project_version_id records the version at last activation. An accessible UUID can be read or forked even when absent from local versions.",
+    "read_project_version_files": "Project attributes are in project.yaml or a file it references. Reading a truncated file is not enough to overwrite it.",
+    "write_project_version_files": "Whole-file replacement in a draft. Supports requested agent-code and targeted project-attribute edits through a fork.",
+    "activate_project_version": "Only customer_idn and project_version_id; no all/project_idn overload. Init event is project_publish_finish in current documentation; owner prose used project_publish_finished.",
+    "create_incoming_webhook": "allowed_ips is stored but webhooks_service does not enforce it.",
+    "set_customer_attribute_value": "Value is saved immediately; init-dependent effects depend on NAF code.",
+    "get_connectors": "The catalog omits the dedicated connector credential field. Use the scoped connector and inspect only the nonsecret settings needed for the task.",
+    "create_customer": "Before calling, keep only the newest customer IDN from page 1 with per 1. Standard creation starts a run and returns its state and any research steps. After an uncertain outcome, verify a candidate customer before retrying.",
+    "update_connector": "Send only the changed settings. Omitted values stay unchanged. A targeted customer retest verified partial update and rollback with one field on the api integration and two WebRTC fields.",
+    "list_sessions": "Results can be shortened. Restart pagination at page 1 with a smaller size if records are missing, then check unique session IDs against total for the same filters.",
+    "get_run": "Poll the same run_id with after_step set to the last known step_count. Report only the new steps and retain the cursor when step_count is omitted.",
+    "get_customers": "A detailed customer result includes portal_url. The current CustomerDto no longer declares billing_url.",
+    "delete_connector": "Permanently deletes a stopped connector and its webhooks. Removing a phone or SMS connector can release its number. Use only within an explicitly authorized deletion.",
+    "send_message": "Requires customer_idn and nonempty text. Sends user_message to sandbox/convo_agent_sandbox. actor_external_id resumes the sandbox conversation. external_event_id supports correlation. Connector selection and custom event injection are unavailable on this endpoint."
+  },
+  "catalog_source_history": [
+    {
+      "file": "tools-list.json",
+      "sha256": "f2a5d4a5b03632edad35734bfc63bb33aedbd98dffdc08725fa5996ba9454f72",
+      "fetched_at": "2026-11-18T18:21:01.774196+00:00",
+      "server": {
+        "name": "Newo",
+        "version": "1.30.0"
+      },
+      "tool_count": 56,
+      "basis": "fresh_configured_customer_mcp_client_discovery",
+      "current_connection_verified": true
+    },
+    {
+      "file": "tools-list.json",
+      "sha256": "a7c176b167131eecd00c39ddddc2a95c06cb7ed7c6288649c5474cdf40b43ee7",
+      "fetched_at": "2026-11-18T12:20:59.356300+00:00",
+      "server": {
+        "name": "Newo",
+        "version": "1.30.0"
+      },
+      "tool_count": 55,
+      "basis": "fresh_configured_customer_mcp_client_discovery",
+      "current_connection_verified": true
+    },
+    {
+      "file": "newo_mcp_tools.json",
+      "sha256": "0a815935c60c420b38775c42583d8972ca78c4f9cccc97bbeb57a873a6576959",
+      "fetched_at": "2026-11-17T05:54:22+08:00",
+      "server": {
+        "name": "Newo",
+        "version": "1.30.0"
+      },
+      "tool_count": 54,
+      "basis": "user_provided_tools_list_export",
+      "current_connection_verified": false
+    },
+    {
+      "file": "tools-list.json",
+      "sha256": "a149ae87cd4e7a700d3ef24fa542e144305462eefd7620d0090b112d0e02e5bd",
+      "fetched_at": "2026-11-19T21:43:42.724973+00:00",
+      "server": {
+        "name": "Newo",
+        "version": "1.30.0"
+      },
+      "tool_count": 57,
+      "basis": "fresh_configured_customer_mcp_client_discovery",
+      "current_connection_verified": true
+    },
+    {
+      "file": "tools-list.json",
+      "sha256": "4f2a1524e7b30f77ae8ed86b5d8603b7ee900efd24befd8734d9fca0ff7eb9bd",
+      "fetched_at": "2026-11-24T16:14:35.507428+00:00",
+      "server": {
+        "name": "Newo",
+        "version": "1.30.0"
+      },
+      "tool_count": 55,
+      "basis": "authenticated_openai_customer_mcp_tools_list",
+      "route": "/openai",
+      "current_connection_verified": true
+    }
+  ],
+  "runtime_validation_history": [
+    {
+      "checked_on": "2026-11-18",
+      "basis": "fresh_mcp_catalog_via_configured_client",
+      "tool_count": 56,
+      "read_only_checks": [
+        "MCP tool catalog discovery",
+        "send_event and send_global_event schema comparison"
+      ],
+      "customer_mutations": "not_run",
+      "customer_uat": "not_run",
+      "scope": "Distribution template; customer-specific executions are recorded outside the package"
+    },
+    {
+      "checked_on": "2026-11-18",
+      "basis": "fresh_mcp_catalog_via_configured_client",
+      "tool_count": 55,
+      "read_only_checks": [
+        "MCP tool catalog discovery",
+        "get_customers first-page consistency",
+        "get_integrations(newo_voice) declared settings",
+        "get_connectors WebRTC post-rollback state",
+        "list_projects restored registry attachment"
+      ],
+      "customer_mutations": "not_run",
+      "customer_uat": "not_run",
+      "scope": "Distribution template; customer-specific executions are recorded outside the package"
+    },
+    {
+      "checked_on": "2026-11-17",
+      "basis": "host_tool_definitions_and_read_only_global_catalog",
+      "tool_count": 54,
+      "read_only_checks": [
+        "get_integrations",
+        "get_integrations(mcp)",
+        "get_integrations(newo_voice)",
+        "get_integrations(email)",
+        "get_integrations(newo_sms)"
+      ],
+      "customer_mutations": "not_run",
+      "customer_uat": "not_run"
+    },
+    {
+      "checked_on": "2026-11-20",
+      "basis": "fresh_mcp_catalog_via_configured_client",
+      "tool_count": 57,
+      "read_only_checks": [
+        "MCP tool catalog discovery",
+        "Comparison of input and output schemas and tool annotations against the previous catalog"
+      ],
+      "customer_mutations": "not_run",
+      "customer_uat": "not_run",
+      "scope": "Distribution template; customer-specific executions are recorded outside the package"
+    },
+    {
+      "checked_on": "2026-11-25",
+      "basis": "authenticated_mcp_initialize_and_tools_list",
+      "tool_count": 55,
+      "read_only_checks": [
+        "OAuth using the registered localhost callback",
+        "OpenAI endpoint discovery and schema comparison"
+      ],
+      "customer_mutations": "not_run",
+      "customer_uat": "not_run",
+      "scope": "Tool discovery; customer-specific executions are recorded separately",
+      "oauth_login": "verified_with_exact_local_callback"
+    }
+  ]
+}
