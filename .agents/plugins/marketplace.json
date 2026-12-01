@@ -5,10 +5,10 @@
   },
   "plugins": [
     {
-      "name": "newo-agent-builder-default",
+      "name": "newo-agent-builder-extended",
       "source": {
         "source": "local",
-        "path": "./default/"
+        "path": "./extended/"
       },
       "policy": {
         "installation": "AVAILABLE",
