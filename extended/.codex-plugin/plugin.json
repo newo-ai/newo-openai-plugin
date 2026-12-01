@@ -8,7 +8,7 @@
   },
   "skills": "./skills/",
   "interface": {
-    "displayName": "Newo Agent Builder",
+    "displayName": "Newo Agent Builder Ext",
     "shortDescription": "Build and configure agents",
     "longDescription": "Ten skills cover agent creation, configuration, Python WASM development, knowledge, integrations, sandbox testing, diagnostics and rollout. The development guide covers event handlers, SDK actions, and migration from legacy code. The external MCP skill configures a customer connector and, for OAuth2, creates a local project for authorization and result events. Full customer UAT for this package is pending. Uses the user’s language and defaults to English. For support, contact support@newo.ai.",
     "developerName": "Alex",
