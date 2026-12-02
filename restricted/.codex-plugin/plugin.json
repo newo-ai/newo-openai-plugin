@@ -1,5 +1,5 @@
 {
-  "name": "newo-agent-builder",
+  "name": "newo-agent-builder-restricted",
   "version": "0.9.14",
   "description": "Create, configure, develop, test and launch Newo agents. Build Python WASM skills, test sandbox conversations and configure external MCP connectors.",
   "author": {

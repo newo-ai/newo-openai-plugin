@@ -1,5 +1,5 @@
 {
-  "name": "newo-agent-builder",
+  "name": "newo-agent-builder-extended",
   "version": "0.9.9",
   "description": "Create, configure, develop, test and launch Newo agents through Customer MCP. Develop Python WASM skills and connect external MCP servers.",
   "author": {
